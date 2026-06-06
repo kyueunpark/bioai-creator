@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>캐러셀 #1 v5 — 이미지 + 기하학 디자인</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+  :root {
+    --cream: #F5F0E6;
+    --navy:  #1A1E2E;
+    --blue:  #2244B0;
+    --orange:#E87820;
+    --red:   #C03A18;
+    --white: #FFFFFF;
+    --w: 1080px;
+    --h: 1350px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 48px 0 96px;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  }
+
+  .slide-label {
+    font-size: 11px;
+    color: #555;
+    letter-spacing: 0.15em;
+    margin-bottom: -16px;
+  }
+
+  /* ── 공통 슬라이드 ── */
+  .slide {
+    width: var(--w);
+    height: var(--h);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 3;
+    padding: 80px 90px 100px;
+  }
+
+  .handle {
+    position: absolute;
+    bottom: 52px; right: 64px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.04em;
+    z-index: 10;
+  }
+
+  .num {
+    position: absolute;
+    top: 52px; right: 64px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.12em;
+    z-index: 10;
+  }
+
+  .swipe {
+    position: absolute;
+    bottom: 52px; left: 64px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    z-index: 10;
+  }
+
+  /* ── 공통 타이포 ── */
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: inline-block;
+    padding: 6px 14px;
+  }
+
+  .eyebrow-blue { background: var(--blue); color: var(--white); }
+  .eyebrow-orange { background: var(--orange); color: var(--white); }
+  .eyebrow-outline { border: 1px solid rgba(255,255,255,0.5); color: rgba(255,255,255,0.7); }
+
+  .big-title {
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  .big-title em { color: var(--orange); font-style: normal; }
+  .big-title .blue { color: #6B9AFF; }
+
+  .body-text {
+    font-size: 24px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+  }
+
+  .body-text strong { color: var(--white); font-weight: 700; }
+
+  /* ── 기하학 장식 요소 ── */
+  .geo-bar {
+    position: absolute;
+    z-index: 2;
+  }
+
+  .geo-bar-left {
+    left: 0; top: 0; bottom: 0;
+    width: 8px;
+    background: var(--blue);
+  }
+
+  .geo-bar-orange {
+    left: 0; top: 0; bottom: 0;
+    width: 8px;
+    background: var(--orange);
+  }
+
+  .geo-corner {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 280px; height: 280px;
+    background: var(--blue);
+    opacity: 0.18;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+  }
+
+  .geo-corner-orange {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200px; height: 200px;
+    background: var(--orange);
+    opacity: 0.2;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    z-index: 2;
+  }
+
+  .geo-circle {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 2;
+  }
+
+  .divider-line {
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    margin: 28px 0;
+  }
+
+  /* ── Slide 1 — 훅 ── */
+  .s1 .big-title { font-size: 88px; }
+
+  /* ── Slide 2 — 과거/현재 ── */
+  .s2 .era-block {
+    background: rgba(255,255,255,0.07);
+    border-left: 4px solid var(--orange);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .s2 .era-block.now { border-left-color: #6B9AFF; }
+  .s2 .era-label {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+  .s2 .era-block.now .era-label { color: #6B9AFF; }
+  .s2 .era-title {
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .s2 .era-desc {
+    font-size: 19px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.55;
+  }
+  .s2 .summary {
+    margin-top: 28px;
+    font-size: 22px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+  }
+  .s2 .summary strong { color: var(--white); }
+
+  /* ── Slide 3 — BioNeMo 테이블 ── */
+  .s3 .save-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--orange);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    background: rgba(232,120,32,0.12);
+    padding: 8px 16px;
+  }
+  .s3 .table-title {
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 36px;
+  }
+  .s3 table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .s3 th {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0 0 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .s3 td {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    vertical-align: middle;
+  }
+  .s3 .model { font-size: 18px; font-weight: 700; color: var(--white); padding-right: 16px; }
+  .s3 .role { font-size: 15px; color: rgba(255,255,255,0.55); }
+  .s3 .speed { font-size: 22px; font-weight: 800; color: var(--orange); text-align: right; white-space: nowrap; }
+  .s3 .analogy-box {
+    margin-top: 32px;
+    padding: 22px 28px;
+    background: rgba(34,68,176,0.25);
+    border-left: 3px solid var(--blue);
+    font-size: 20px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── Slide 4 — 파트너십 ── */
+  .s4 .partner-item {
+    padding: 26px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .s4 .partner-item:last-child { border-bottom: none; }
+  .s4 .p-company {
+    font-size: 12px;
+    color: var(--orange);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .s4 .p-deal {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .s4 .p-desc { font-size: 18px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+  .s4 .punch {
+    margin-top: 36px;
+    font-size: 21px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.65;
+    padding: 24px 28px;
+    background: rgba(255,255,255,0.05);
+    border-left: 3px solid var(--orange);
+  }
+  .s4 .punch strong { color: var(--white); }
+
+  /* ── Slide 5 — 비판 ── */
+  .s5 .crit-item {
+    display: flex;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .s5 .crit-item:last-child { border-bottom: none; }
+  .s5 .crit-icon { font-size: 26px; flex-shrink: 0; }
+  .s5 .crit-title { font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .s5 .crit-desc { font-size: 18px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+  /* ── Slide 6 — 변화 ── */
+  .s6 .us-box {
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 22px 28px;
+    margin-bottom: 32px;
+    backdrop-filter: blur(4px);
+    background: rgba(255,255,255,0.05);
+  }
+  .s6 .us-label { font-size: 11px; color: var(--orange); letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 8px; }
+  .s6 .us-stat { font-size: 28px; font-weight: 800; color: var(--white); line-height: 1.3; }
+  .s6 .us-stat em { color: #6B9AFF; font-style: normal; }
+  .s6 .kr-label { font-size: 11px; color: #6B9AFF; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 18px; }
+  .s6 table { width: 100%; border-collapse: collapse; }
+  .s6 th { font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 0.15em; text-transform: uppercase; padding: 0 0 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .s6 td { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.07); vertical-align: middle; }
+  .s6 .univ { font-size: 18px; font-weight: 700; color: var(--white); padding-right: 16px; }
+  .s6 .change { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.4; }
+  .s6 .badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue); background: rgba(34,68,176,0.25); padding: 3px 10px; white-space: nowrap; }
+  .s6 .save-hint { margin-top: 24px; font-size: 15px; color: rgba(255,255,255,0.5); }
+  .s6 .save-hint strong { color: var(--orange); }
+
+  /* ── Slide 7 — CTA ── */
+  .s7 { justify-content: center; align-items: center; text-align: center; }
+  .s7 .content { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .s7 .cta-main { font-size: 68px; font-weight: 900; color: var(--white); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 32px; }
+  .s7 .cta-main em { color: var(--orange); font-style: normal; }
+  .s7 .cta-sub { font-size: 22px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 52px; }
+  .s7 .cta-btn { padding: 20px 64px; border: 1.5px solid var(--orange); font-size: 20px; font-weight: 700; color: var(--white); letter-spacing: 0.05em; margin-bottom: 60px; }
+  .s7 .logo-area { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .s7 .logo-circle { width: 56px; height: 56px; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; color: var(--blue); background: rgba(34,68,176,0.15); }
+  .s7 .logo-name { font-size: 14px; color: rgba(255,255,255,0.4); letter-spacing: 0.12em; }
+
+  /* 큰 배경 텍스트 워터마크 */
+  .bg-text {
+    position: absolute;
+    font-size: 300px;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: rgba(255,255,255,0.03);
+    z-index: 2;
+    user-select: none;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 1 / 7 — 훅 -->
+<!-- ══════════════════════════════════════════ -->
+<p class="slide-label">SLIDE 1 / 7 — 훅</p>
+<div class="slide s1">
+  <!-- 배경 이미지: 블루 조명 데이터센터 -->
+  <div class="bg" style="background-image:url('https://images.pexels.com/photos/17489160/pexels-photo-17489160/free-photo-of-box-server-illuminated-on-blue.jpeg?auto=compress&cs=tinysrgb&w=1080')"></div>
+  <!-- 다크 오버레이 -->
+  <div class="overlay" style="background: linear-gradient(160deg, rgba(26,30,46,0.92) 0%, rgba(26,30,46,0.75) 50%, rgba(34,68,176,0.4) 100%)"></div>
+  <!-- 기하학 장식 -->
+  <div class="geo-bar geo-bar-left"></div>
+  <div class="geo-corner"></div>
+  <div class="bg-text" style="right:-60px; bottom:-80px;">AI</div>
+
+  <span class="num">01 / 07</span>
+  <div class="content">
+    <span class="eyebrow eyebrow-blue">Bio + AI Signal</span>
+    <div class="big-title">
+      젠슨 황이<br>
+      말했다.<br>
+      "<em>코딩</em><br>
+      가르치지<br>
+      마라."
+    </div>
+    <div class="body-text">NVIDIA CEO가 생명과학을<br><strong>미래 최고 전공</strong>으로 꼽은 이유 →</div>
+  </div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 2 / 7 — 생명과학 과거/현재 -->
+<!-- ══════════════════════════════════════════ -->
+<p class="slide-label">SLIDE 2 / 7 — 생명과학 과거/현재</p>
+<div class="slide s2">
+  <div class="bg" style="background-image:url('https://images.pexels.com/photos/3735711/pexels-photo-3735711.jpeg?auto=compress&cs=tinysrgb&w=1080'); background-position: center top;"></div>
+  <div class="overlay" style="background: linear-gradient(to top, rgba(26,30,46,0.97) 40%, rgba(26,30,46,0.7) 100%)"></div>
+  <div class="geo-bar geo-bar-orange"></div>
+  <div class="bg-text" style="right:-40px; top: 60px; font-size:220px;">LAB</div>
+
+  <span class="num">02 / 07</span>
+  <div class="content">
+    <span class="eyebrow eyebrow-orange">Life Science — Then vs Now</span>
+    <div class="big-title" style="font-size:64px; margin-bottom:36px;">신약 하나<br>만드는 데<br><em>50년</em> 걸렸다</div>
+    <div class="s2 era-block">
+      <div class="era-label">과거</div>
+      <div class="era-title">시행착오</div>
+      <div class="era-desc">수천 번 실험, 우연한 발견에 기댐<br>이전 데이터가 다음 연구를 보장 못 함</div>
+    </div>
+    <div class="s2 era-block now">
+      <div class="era-label" style="color:#6B9AFF">지금</div>
+      <div class="era-title">가상 시뮬레이션</div>
+      <div class="era-desc">AI가 수천만 번 실험을 디지털로 대신<br>지식이 쌓일수록 더 빨라지는 구조</div>
+    </div>
+    <div class="s2 summary">예전엔 <strong>운</strong>에 기댔다면,<br>지금은 <strong>알고리즘</strong>이 답을 찾는다.</div>
+  </div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 3 / 7 — BioNeMo (저장 슬라이드) -->
+<!-- ══════════════════════════════════════════ -->
+<p class="slide-label">SLIDE 3 / 7 — BioNeMo</p>
+<div class="slide s3">
+  <div class="bg" style="background-image:url('https://images.pexels.com/photos/25626518/pexels-photo-25626518/free-photo-of-abstract-shapes-of-molecule.jpeg?auto=compress&cs=tinysrgb&w=1080')"></div>
+  <div class="overlay" style="background: linear-gradient(to top, rgba(26,30,46,0.98) 50%, rgba(20,35,80,0.85) 100%)"></div>
+  <div class="geo-bar geo-bar-left"></div>
+  <div class="geo-corner-orange" style="opacity:0.15"></div>
+
+  <span class="num">03 / 07</span>
+  <div class="content">
+    <div class="s3 save-badge">📌 저장해두자</div>
+    <div class="s3 table-title">단백질 예측 수십 년 → 몇 분<br>NVIDIA BioNeMo가 하는 일</div>
+    <table class="s3">
+      <thead>
+        <tr>
+          <th>모델</th>
+          <th>하는 일</th>
+          <th style="text-align:right">변화</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="model">AlphaFold2</td><td class="role">단백질 3D 구조 예측</td><td class="speed">5배↑</td></tr>
+        <tr><td class="model">Evo2-40B</td><td class="role">유전체 전체 해석</td><td class="speed">장문 분석</td></tr>
+        <tr><td class="model">DiffDock</td><td class="role">약물↔단백질 결합</td><td class="speed">수주→분</td></tr>
+        <tr><td class="model">Parabricks</td><td class="role">전장 유전체(WGS)</td><td class="speed">100배↑</td></tr>
+      </tbody>
+    </table>
+    <div class="s3 analogy-box">
+      퍼즐 100만 조각을 혼자 맞추던 걸<br>AI가 1초 만에 완성하는 수준이다.
+    </div>
+  </div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 4 / 7 — 파트너십 -->
+<!-- ══════════════════════════════════════════ -->
+<p class="slide-label">SLIDE 4 / 7 — 파트너십</p>
+<div class="slide s4">
+  <div class="bg" style="background-image:url('https://images.pexels.com/photos/8539078/pexels-photo-8539078.jpeg?auto=compress&cs=tinysrgb&w=1080')"></div>
+  <div class="overlay" style="background: linear-gradient(to top, rgba(26,30,46,0.98) 45%, rgba(26,30,46,0.6) 100%)"></div>
+  <div class="geo-bar geo-bar-orange"></div>
+  <div class="geo-circle" style="width:400px;height:400px;border:1px solid rgba(232,120,32,0.15);top:-120px;right:-120px;"></div>
+
+  <span class="num">04 / 07</span>
+  <div class="content">
+    <span class="eyebrow eyebrow-orange">Partnership</span>
+    <div class="big-title" style="font-size:68px; margin-bottom:40px;">말만 한 게<br>아니다.<br><em>1.3조</em>를<br>받아냈다.</div>
+    <div class="s4 partner-item">
+      <div class="p-company">Eli Lilly</div>
+      <div class="p-deal">5년 최대 10억 달러 (≈1.3조원)</div>
+      <div class="p-desc">신약 탐색부터 제조·유통까지 AI 전환</div>
+    </div>
+    <div class="s4 partner-item">
+      <div class="p-company">Thermo Fisher</div>
+      <div class="p-deal">자율 실험실 구축</div>
+      <div class="p-desc">사람 없이 돌아가는 실험실</div>
+    </div>
+    <div class="s4 partner-item">
+      <div class="p-company">Amgen · Roche · Apheris</div>
+      <div class="p-deal">디지털 트윈 도입</div>
+      <div class="p-desc">가상 복제 실험실로 반복 비용 제거</div>
+    </div>
+    <div class="s4 punch">
+      이건 기술 협력이 아니다.<br>
+      <strong>제약업계가 NVIDIA 없이는 못 산다는 선언</strong>이다.
+    </div>
+  </div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 5 / 7 — 비판 -->
+<!-- ══════════════════════════════════════════ -->
+<p class="slide-label">SLIDE 5 / 7 — 비판</p>
+<div class="slide s5">
+  <div class="bg" style="background-image:url('https://images.pexels.com/photos/13014236/pexels-photo-13014236.jpeg?auto=compress&cs=tinysrgb&w=1080')"></div>
+  <div class="overlay" style="background: rgba(26,30,46,0.88)"></div>
+  <div class="geo-bar" style="left:0;top:0;bottom:0;width:8px;background:rgba(255,255,255,0.15);"></div>
+
+  <span class="num">05 / 07</span>
+  <div class="content">
+    <span class="eyebrow eyebrow-outline">Fair Criticism</span>
+    <div class="big-title" style="font-size:62px; margin-bottom:48px;">근데,<br>그대로 믿어도<br>될까?</div>
+    <div class="s5 crit-item">
+      <span class="crit-icon">🤔</span>
+      <div>
+        <div class="crit-title">이해충돌</div>
+        <div class="crit-desc">바이오 AI 붐 = NVIDIA 칩 더 팔림. CEO 발언에 비즈니스 계산이 있다.</div>
+      </div>
+    </div>
+    <div class="s5 crit-item">
+      <span class="crit-icon">📉</span>
+      <div>
+        <div class="crit-title">힌튼의 실수 (2016)</div>
+        <div class="crit-desc">"AI가 5년 내 영상의학과 대체" → 2024년 아직 인력 부족. 성급한 예측은 위험하다.</div>
+      </div>
+    </div>
+    <div class="s5 crit-item">
+      <span class="crit-icon">💻</span>
+      <div>
+        <div class="crit-title">코딩 무용론 오해</div>
+        <div class="crit-desc">코딩이 사라지는 게 아니다. 역할이 바뀌는 것이다. CS 기초는 여전히 필요하다.</div>
+      </div>
+    </div>
+  </div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 6 / 7 — 실제 변화 -->
+<!-- ══════════════════════════════════════════ -->
+<p class="slide-label">SLIDE 6 / 7 — 실제 변화</p>
+<div class="slide s6">
+  <div class="bg" style="background-image:url('https://images.pexels.com/photos/18069421/pexels-photo-18069421/free-photo-of-an-artist-s-illustration-of-artificial-intelligence-ai-this-image-depicts-how-ai-could-assist-in-genomic-studies-and-its-applications-it-was-created-by-artist-nidia-dias-as-part-of-the.png?auto=compress&cs=tinysrgb&w=1080')"></div>
+  <div class="overlay" style="background: linear-gradient(to top, rgba(26,30,46,0.98) 50%, rgba(26,30,46,0.65) 100%)"></div>
+  <div class="geo-bar geo-bar-left"></div>
+
+  <span class="num">06 / 07</span>
+  <div class="content">
+    <span class="eyebrow eyebrow-blue">Real Change — Now</span>
+    <div class="big-title" style="font-size:56px; margin-bottom:32px;">이미 바뀌고 있다<br>— <em>특히 한국</em></div>
+    <div class="s6 us-box">
+      <div class="us-label">미국</div>
+      <div class="us-stat">대학생 <em>6명 중 1명</em>,<br>AI 영향 고려해 전공 바꾸는 중</div>
+    </div>
+    <div class="s6 kr-label">한국 — 실제 변화</div>
+    <table class="s6">
+      <thead><tr><th>대학</th><th>변화</th><th>규모</th></tr></thead>
+      <tbody>
+        <tr><td class="univ">아주대</td><td class="change">AI-바이오의약품 융합전공</td><td><span class="badge">국비 116억</span></td></tr>
+        <tr><td class="univ">순천향대</td><td class="change">3캠퍼스 AI 의료 트라이앵글</td><td><span class="badge">트라이앵글</span></td></tr>
+        <tr><td class="univ">성균관대</td><td class="change">비이공계 AI+X 마이크로디그리</td><td><span class="badge">전교 개방</span></td></tr>
+        <tr><td class="univ">전남대</td><td class="change">X+AI / AI+X 투트랙</td><td><span class="badge">투트랙</span></td></tr>
+        <tr><td class="univ">한성대</td><td class="change">정원 제한 없는 SW 연계전공</td><td><span class="badge">장벽 해체</span></td></tr>
+      </tbody>
+    </table>
+    <div class="s6 save-hint">📌 저장해두면 나중에 써먹는다 — <strong>Save this</strong></div>
+  </div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 7 / 7 — CTA + 로고 -->
+<!-- ══════════════════════════════════════════ -->
+<p class="slide-label">SLIDE 7 / 7 — CTA</p>
+<div class="slide s7">
+  <div class="bg" style="background-image:url('https://images.pexels.com/photos/37730212/pexels-photo-37730212/free-photo-of-data-center-server-racks-with-active-equipment.jpeg?auto=compress&cs=tinysrgb&w=1080')"></div>
+  <div class="overlay" style="background: rgba(26,30,46,0.92)"></div>
+  <div class="geo-bar geo-bar-left"></div>
+  <div class="geo-bar geo-bar-orange" style="left:auto;right:0;"></div>
+  <div class="geo-circle" style="width:500px;height:500px;border:1px solid rgba(34,68,176,0.2);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="geo-circle" style="width:700px;height:700px;border:1px solid rgba(34,68,176,0.1);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="bg-text" style="top:50%;left:50%;transform:translate(-50%,-50%);font-size:400px;opacity:0.02;">B</div>
+
+  <span class="num">07 / 07</span>
+  <div class="content" style="padding-bottom: 120px;">
+    <span class="eyebrow eyebrow-blue" style="margin-bottom:40px;">Bio + AI Note</span>
+    <div class="s7 cta-main">
+      Bio+AI는<br>
+      트렌드가 아니다.<br>
+      <em>다음 판의</em><br>
+      기본값이다.
+    </div>
+    <div class="s7 cta-sub">
+      이 흐름 놓치기 싫으면<br>
+      팔로우하고 다음 편 받아가라 →
+    </div>
+    <div class="s7 cta-btn">팔로우하기</div>
+    <div class="s7 logo-area">
+      <div class="logo-circle">B</div>
+      <div class="logo-name">@bio_ai_note</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
