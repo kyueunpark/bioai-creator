@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>캐러셀 #1 v3 — 젠슨 황 (친근한 톤)</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+  :root {
+    --bg:    #F5F0E8;
+    --title: #1C1C1C;
+    --point: #7C8C6E;
+    --sub:   #8A8078;
+    --line:  #C4B49A;
+    --w: 1080px;
+    --h: 1350px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #E0DBD3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 48px 0 96px;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  }
+
+  .slide-label {
+    font-size: 12px;
+    color: #aaa;
+    letter-spacing: 0.1em;
+    margin-bottom: -24px;
+  }
+
+  .slide {
+    width: var(--w);
+    height: var(--h);
+    background: var(--bg);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 90px 100px;
+    overflow: hidden;
+  }
+
+  .slide::before {
+    content: '';
+    position: absolute;
+    inset: 32px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .num {
+    position: absolute;
+    top: 52px; right: 64px;
+    font-size: 13px;
+    color: var(--line);
+    letter-spacing: 0.1em;
+    z-index: 10;
+  }
+
+  .handle {
+    position: absolute;
+    bottom: 52px; right: 64px;
+    font-size: 17px;
+    color: var(--sub);
+    letter-spacing: 0.03em;
+    z-index: 10;
+  }
+
+  .swipe {
+    position: absolute;
+    bottom: 52px; left: 64px;
+    font-size: 13px;
+    color: var(--line);
+    letter-spacing: 0.08em;
+    z-index: 10;
+  }
+
+  .tag {
+    font-size: 12px;
+    color: var(--point);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    width: 100%;
+    margin-bottom: 40px;
+    position: relative; z-index: 1;
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--line);
+    margin: 32px 0;
+    position: relative; z-index: 1;
+  }
+
+  /* ── Slide 1 ── */
+  .s1 .quote-mark {
+    font-size: 120px;
+    font-weight: 900;
+    color: var(--line);
+    line-height: 0.7;
+    margin-bottom: 12px;
+    position: relative; z-index: 1;
+    opacity: 0.5;
+  }
+  .s1 .hook-main {
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--title);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    position: relative; z-index: 1;
+  }
+  .s1 .hook-main em {
+    color: var(--point);
+    font-style: normal;
+    border-bottom: 4px solid var(--line);
+  }
+  .s1 .speaker {
+    margin-top: 36px;
+    font-size: 18px;
+    color: var(--sub);
+    line-height: 1.6;
+    position: relative; z-index: 1;
+    letter-spacing: 0.02em;
+  }
+  .s1 .hook-sub {
+    margin-top: 20px;
+    font-size: 22px;
+    color: var(--point);
+    font-weight: 600;
+    position: relative; z-index: 1;
+  }
+
+  /* ── Slide 2 — 블랙 배경 ── */
+  .s2 {
+    background: #1C1C1C;
+    justify-content: center;
+  }
+  .s2::before { border-color: #3A3A3A; }
+  .s2 .num  { color: #555; }
+  .s2 .handle { color: #666; }
+  .s2 .swipe  { color: #555; }
+
+  .s2 .badge {
+    font-size: 12px;
+    color: #7C8C6E;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    position: relative; z-index: 1;
+  }
+  .s2 .intro {
+    font-size: 26px;
+    color: #8A8078;
+    margin-bottom: 40px;
+    position: relative; z-index: 1;
+    line-height: 1.5;
+  }
+  .s2 .compare {
+    width: 100%;
+    position: relative; z-index: 1;
+  }
+  .s2 .cmp-row {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid #2E2E2E;
+  }
+  .s2 .cmp-label {
+    font-size: 13px;
+    color: #555;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    min-width: 90px;
+  }
+  .s2 .cmp-val {
+    font-size: 52px;
+    font-weight: 900;
+    color: #F5F0E8;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .s2 .cmp-val.highlight { color: #7C8C6E; }
+  .s2 .result {
+    margin-top: 40px;
+    font-size: 24px;
+    color: #8A8078;
+    line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+  .s2 .result strong { color: #F5F0E8; font-size: 32px; }
+  .s2 .nobel {
+    margin-top: 32px;
+    padding: 18px 24px;
+    border: 1px solid #3A3A3A;
+    position: relative; z-index: 1;
+  }
+  .s2 .nobel-title {
+    font-size: 12px;
+    color: #7C8C6E;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .s2 .nobel-body {
+    font-size: 20px;
+    font-weight: 700;
+    color: #F5F0E8;
+    line-height: 1.4;
+  }
+
+  /* ── Slide 3 — 통념 깨기 ── */
+  .s3 .before-after {
+    width: 100%;
+    position: relative; z-index: 1;
+  }
+  .s3 .ba-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .s3 .ba-row:last-child { border-bottom: none; }
+  .s3 .ba-label {
+    font-size: 12px;
+    color: var(--sub);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    min-width: 64px;
+  }
+  .s3 .ba-text {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--title);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .s3 .ba-text.new { color: var(--point); }
+  .s3 .case-note {
+    margin-top: 36px;
+    font-size: 20px;
+    color: var(--sub);
+    line-height: 1.75;
+    position: relative; z-index: 1;
+  }
+  .s3 .case-note strong { color: var(--title); font-weight: 700; }
+  .s3 .caveat {
+    margin-top: 20px;
+    font-size: 17px;
+    color: var(--sub);
+    opacity: 0.7;
+    line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+
+  /* ── Slides 4·5·6·7 — 본론 공통 ── */
+  .body-slide .section {
+    font-size: 12px;
+    color: var(--point);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+    position: relative; z-index: 1;
+  }
+  .body-slide .main {
+    font-size: 50px;
+    font-weight: 800;
+    color: var(--title);
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    position: relative; z-index: 1;
+  }
+  .body-slide .main em {
+    color: var(--point);
+    font-style: normal;
+    border-bottom: 3px solid var(--line);
+  }
+  .body-slide .desc {
+    font-size: 22px;
+    color: var(--sub);
+    line-height: 1.8;
+    margin-top: 32px;
+    position: relative; z-index: 1;
+  }
+  .body-slide .desc strong { color: var(--title); font-weight: 700; }
+  .body-slide .fact-box {
+    margin-top: 36px;
+    padding: 24px 28px;
+    border-left: 3px solid var(--point);
+    background: rgba(124,140,110,0.06);
+    position: relative; z-index: 1;
+  }
+  .body-slide .fact-box p {
+    font-size: 20px;
+    color: var(--sub);
+    line-height: 1.7;
+  }
+  .body-slide .fact-box p + p { margin-top: 10px; }
+  .body-slide .fact-box strong { color: var(--title); font-weight: 700; }
+  .body-slide .insight {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: rgba(124,140,110,0.08);
+    border-radius: 4px;
+    font-size: 19px;
+    color: var(--point);
+    line-height: 1.6;
+    font-weight: 600;
+    position: relative; z-index: 1;
+  }
+
+  /* ── Slide 8 — 저장 슬라이드 ── */
+  .s8 .save-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--point);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    position: relative; z-index: 1;
+  }
+  .s8 .save-tag::before { content: '📌'; font-size: 16px; }
+  .s8 .save-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--title);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    position: relative; z-index: 1;
+  }
+  .s8 table {
+    width: 100%;
+    border-collapse: collapse;
+    position: relative; z-index: 1;
+  }
+  .s8 th {
+    font-size: 12px;
+    color: var(--sub);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0 0 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .s8 td {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(196,180,154,0.4);
+    vertical-align: middle;
+  }
+  .s8 .fact-name {
+    font-size: 19px;
+    color: var(--sub);
+    padding-right: 24px;
+  }
+  .s8 .fact-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--title);
+    letter-spacing: -0.02em;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .s8 .fact-val em { color: var(--point); font-style: normal; }
+  .s8 .save-cta {
+    margin-top: 36px;
+    font-size: 19px;
+    color: var(--sub);
+    line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+  .s8 .save-cta strong { color: var(--point); font-weight: 700; }
+
+  /* ── Slide 9 — CTA ── */
+  .s9 {
+    background: #1C1C1C;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+  }
+  .s9::before { border-color: #3A3A3A; }
+  .s9 .num { color: #555; }
+  .s9 .cta-tag {
+    font-size: 12px;
+    color: #7C8C6E;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    position: relative; z-index: 1;
+  }
+  .s9 .cta-main {
+    font-size: 52px;
+    font-weight: 900;
+    color: #F5F0E8;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    position: relative; z-index: 1;
+  }
+  .s9 .cta-sub {
+    font-size: 22px;
+    color: #8A8078;
+    line-height: 1.75;
+    margin-bottom: 52px;
+    position: relative; z-index: 1;
+  }
+  .s9 .cta-trigger {
+    display: inline-block;
+    padding: 20px 52px;
+    border: 1px solid #7C8C6E;
+    font-size: 22px;
+    font-weight: 700;
+    color: #F5F0E8;
+    letter-spacing: 0.05em;
+    position: relative; z-index: 1;
+  }
+  .s9 .cta-trigger span { color: #7C8C6E; }
+  .s9 .handle { color: #555; }
+</style>
+</head>
+<body>
+
+<!-- ── Slide 1 ── -->
+<p class="slide-label">SLIDE 1 / 9 — 클리프행어 훅</p>
+<div class="slide s1">
+  <span class="num">01 / 09</span>
+  <div class="tag">Bio + AI Signal</div>
+  <div class="quote-mark">"</div>
+  <div class="hook-main">
+    내가 지금 대학생이라면,<br>
+    <em>컴공</em> 안 할 것 같아요.
+  </div>
+  <div class="speaker">— 젠슨 황 / NVIDIA CEO · 시총 1위</div>
+  <div class="hook-sub">단순 발언이 아닌 이유 →</div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+<!-- ── Slide 2 ── -->
+<p class="slide-label">SLIDE 2 / 9 — 충격·통계 훅 (독립 노출 대응)</p>
+<div class="slide s2">
+  <span class="num">02 / 09</span>
+  <div class="badge">AlphaFold × Nobel Prize 2024</div>
+  <div class="intro">이 숫자 아세요?</div>
+  <div class="compare">
+    <div class="cmp-row">
+      <span class="cmp-label">인류 60년</span>
+      <span class="cmp-val">20만 개</span>
+    </div>
+    <div class="cmp-row">
+      <span class="cmp-label">AlphaFold</span>
+      <span class="cmp-val highlight">2억 개</span>
+    </div>
+  </div>
+  <div class="result"><strong>1,000배</strong> 차이예요.</div>
+  <div class="nobel">
+    <div class="nobel-title">2024 Nobel Prize in Chemistry</div>
+    <div class="nobel-body">AI 최초 수상 — DeepMind × David Baker</div>
+  </div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+<!-- ── Slide 3 ── -->
+<p class="slide-label">SLIDE 3 / 9 — 통념 깨기 훅 (독립 노출 대응)</p>
+<div class="slide s3">
+  <span class="num">03 / 09</span>
+  <div class="tag">Drug Discovery</div>
+  <div class="before-after">
+    <div class="ba-row">
+      <span class="ba-label">기존</span>
+      <span class="ba-text">신약개발 15년</span>
+    </div>
+    <div class="ba-row">
+      <span class="ba-label">AI 쓰면</span>
+      <span class="ba-text new">13개월</span>
+    </div>
+  </div>
+  <div class="case-note">
+    Insilico Medicine이<br>
+    AI로 신약 후보 찾는 데 걸린 시간이에요.<br>
+    비용은 <strong>26억원</strong> — 기존의 1/50 수준.
+  </div>
+  <div class="caveat">
+    신약 8개 중 7개는 여전히 실패해요.<br>
+    근데 이 속도 차이는 어마어마하죠.
+  </div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+<!-- ── Slide 4 ── -->
+<p class="slide-label">SLIDE 4 / 9 — 배경</p>
+<div class="slide body-slide">
+  <span class="num">04 / 09</span>
+  <div class="section">Background</div>
+  <div class="main">
+    전기공학 전공인<br>
+    CEO가 말했어요.<br>
+    "<em>바이오 배워요</em>"
+  </div>
+  <div class="divider"></div>
+  <div class="desc">
+    "생명과학은 <strong>공학</strong>이 되고 있어요.<br>
+    그냥 과학이 아니라요."<br>
+    — 젠슨 황, NVIDIA CEO
+  </div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+<!-- ── Slide 5 ── -->
+<p class="slide-label">SLIDE 5 / 9 — 투자 증거</p>
+<div class="slide body-slide">
+  <span class="num">05 / 09</span>
+  <div class="section">Money Flow</div>
+  <div class="main">
+    말만 한 게<br>
+    아니에요.<br>
+    <em>1조원</em> 넣었어요.
+  </div>
+  <div class="fact-box">
+    <p>NVIDIA × Eli Lilly <strong>5년 파트너십</strong></p>
+    <p>지금 AI 신약 <strong>73개</strong> 개발 중</p>
+    <p>FDA 승인 <strong>아직 0개</strong> → 첫 번째가 곧 나와요</p>
+  </div>
+  <div class="insight">0개 → 1개가 될 때 세상이 달라져요.</div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+<!-- ── Slide 6 ── -->
+<p class="slide-label">SLIDE 6 / 9 — 커리어 기회</p>
+<div class="slide body-slide">
+  <span class="num">06 / 09</span>
+  <div class="section">Career Signal</div>
+  <div class="main">
+    2000년대 초,<br>
+    코딩 배운 사람들이<br>
+    <em>인터넷</em>을 만들었어요.
+  </div>
+  <div class="divider"></div>
+  <div class="desc">
+    지금 그 순간이 <strong>Bio+AI</strong>예요.<br><br>
+    생명과학 전공이든, 아니든<br>
+    AI 기초 하나 더하면<br>
+    <strong>희귀한 사람</strong>이 될 수 있어요.
+  </div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+<!-- ── Slide 7 ── -->
+<p class="slide-label">SLIDE 7 / 9 — 어디서 시작?</p>
+<div class="slide body-slide">
+  <span class="num">07 / 09</span>
+  <div class="section">Starting Point</div>
+  <div class="main">
+    근데<br>
+    어디서<br>
+    <em>시작하지?</em>
+  </div>
+  <div class="divider"></div>
+  <div class="desc">
+    Bio+AI는 커리큘럼이 뚜렷하지 않아요.<br>
+    뭘 배워야 할지 몰라서<br>
+    막막한 거 맞아요.<br><br>
+    그 질문에 제가 답해드릴게요.
+  </div>
+  <span class="swipe">Swipe →</span>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+<!-- ── Slide 8 ── -->
+<p class="slide-label">SLIDE 8 / 9 — 저장 슬라이드 (핵심 팩트표)</p>
+<div class="slide s8">
+  <span class="num">08 / 09</span>
+  <div class="save-tag">저장해두세요</div>
+  <div class="save-title">
+    Bio+AI가 지금 뜨는 이유<br>
+    — 5가지 팩트
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>팩트</th>
+        <th style="text-align:right">숫자</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="fact-name">AlphaFold 예측 단백질</td>
+        <td class="fact-val"><em>2억</em> 개</td>
+      </tr>
+      <tr>
+        <td class="fact-name">신약개발 단축</td>
+        <td class="fact-val">15년 → <em>1~2년</em></td>
+      </tr>
+      <tr>
+        <td class="fact-name">AI 신약 개발 중</td>
+        <td class="fact-val"><em>73</em>개</td>
+      </tr>
+      <tr>
+        <td class="fact-name">노벨화학상</td>
+        <td class="fact-val"><em>2024</em> AI 최초</td>
+      </tr>
+      <tr>
+        <td class="fact-name">NVIDIA 바이오 투자</td>
+        <td class="fact-val">5년 <em>1조</em>원</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="save-cta">
+    나중에 Bio+AI 설명할 때 <strong>꺼내봐요</strong>.
+  </div>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+<!-- ── Slide 9 ── -->
+<p class="slide-label">SLIDE 9 / 9 — CTA</p>
+<div class="slide s9">
+  <span class="num">09 / 09</span>
+  <div class="cta-tag">Bio + AI Note</div>
+  <div class="cta-main">
+    Bio+AI, 어디서<br>
+    시작할지<br>
+    모르겠다면
+  </div>
+  <div class="cta-sub">
+    댓글에 "시작"이라고 남겨주세요.<br>
+    입문 로드맵 DM 바로 드릴게요 →
+  </div>
+  <div class="cta-trigger">
+    댓글: <span>"시작"</span>
+  </div>
+  <span class="handle">@bio_ai_note</span>
+</div>
+
+</body>
+</html>
