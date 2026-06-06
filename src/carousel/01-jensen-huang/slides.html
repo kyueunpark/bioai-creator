@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>캐러셀 #1 — 젠슨 황</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+  :root {
+    --bg: #F5F0E8;
+    --title: #1C1C1C;
+    --point: #7C8C6E;
+    --sub: #8A8078;
+    --line: #C4B49A;
+    --w: 1080px;
+    --h: 1080px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #E8E3DB;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 40px 0 80px;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  }
+
+  .label {
+    font-size: 13px;
+    color: #999;
+    letter-spacing: 0.05em;
+    margin-bottom: -20px;
+  }
+
+  .slide {
+    width: var(--w);
+    height: var(--h);
+    background: var(--bg);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 90px;
+    overflow: hidden;
+  }
+
+  /* 공통 모서리 장식 */
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 32px; left: 32px; right: 32px; bottom: 32px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+  }
+
+  .account {
+    position: absolute;
+    bottom: 52px;
+    right: 64px;
+    font-size: 18px;
+    color: var(--sub);
+    letter-spacing: 0.02em;
+  }
+
+  .slide-num {
+    position: absolute;
+    top: 52px;
+    right: 64px;
+    font-size: 14px;
+    color: var(--line);
+    letter-spacing: 0.08em;
+  }
+
+  /* ---- Slide 1: 훅 ---- */
+  .s1 { background: var(--bg); }
+
+  .s1 .tag {
+    font-size: 13px;
+    color: var(--point);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    width: 100%;
+  }
+
+  .s1 .hook {
+    font-size: 62px;
+    font-weight: 900;
+    color: var(--title);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .s1 .hook em {
+    color: var(--point);
+    font-style: normal;
+  }
+
+  .s1 .sub {
+    margin-top: 36px;
+    font-size: 22px;
+    color: var(--sub);
+    line-height: 1.6;
+  }
+
+  /* ---- Slide 2–6: 본문 ---- */
+  .body-slide .section-tag {
+    font-size: 12px;
+    color: var(--point);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .body-slide .main-text {
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--title);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .body-slide .main-text em {
+    color: var(--point);
+    font-style: normal;
+    border-bottom: 3px solid var(--line);
+  }
+
+  .body-slide .desc {
+    margin-top: 36px;
+    font-size: 22px;
+    color: var(--sub);
+    line-height: 1.7;
+  }
+
+  .body-slide .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--line);
+    margin: 32px 0;
+  }
+
+  /* ---- Slide 7: 요약 ---- */
+  .summary-slide .title {
+    font-size: 22px;
+    color: var(--point);
+    letter-spacing: 0.1em;
+    margin-bottom: 52px;
+  }
+
+  .summary-slide .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+
+  .summary-slide .num {
+    font-size: 13px;
+    color: var(--line);
+    letter-spacing: 0.1em;
+    min-width: 24px;
+    margin-top: 6px;
+  }
+
+  .summary-slide .text {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--title);
+    line-height: 1.4;
+  }
+
+  /* ---- Slide 8: CTA ---- */
+  .cta-slide {
+    align-items: center;
+    text-align: center;
+  }
+
+  .cta-slide .cta-tag {
+    font-size: 14px;
+    color: var(--point);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .cta-slide .cta-main {
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--title);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+
+  .cta-slide .cta-sub {
+    font-size: 22px;
+    color: var(--sub);
+    line-height: 1.6;
+    margin-bottom: 60px;
+  }
+
+  .cta-slide .cta-handle {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--point);
+    border: 2px solid var(--line);
+    padding: 18px 48px;
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<p class="label">SLIDE 1 / 8</p>
+<div class="slide s1">
+  <span class="slide-num">01 / 08</span>
+  <div class="tag">Bio + AI Insight</div>
+  <div class="hook">
+    엔비디아 CEO가<br>
+    갑자기<br>
+    "<em>나 바이오 할 것 같음</em>"
+  </div>
+  <div class="sub">…이게 무슨 소리야?</div>
+  <span class="account">@bio_ai_note</span>
+</div>
+
+<!-- Slide 2 -->
+<p class="label">SLIDE 2 / 8</p>
+<div class="slide body-slide">
+  <span class="slide-num">02 / 08</span>
+  <div class="section-tag">Background</div>
+  <div class="main-text">
+    젠슨 황은<br>
+    전기공학 전공임
+  </div>
+  <div class="divider"></div>
+  <div class="desc">
+    근데 세계 시총 1위 회사 만들었음<br>
+    그 사람이 2024년 두바이에서<br>
+    폭탄 발언을 했음 →
+  </div>
+  <span class="account">@bio_ai_note</span>
+</div>
+
+<!-- Slide 3 -->
+<p class="label">SLIDE 3 / 8</p>
+<div class="slide body-slide">
+  <span class="slide-num">03 / 08</span>
+  <div class="section-tag">The Quote</div>
+  <div class="main-text">
+    "지금 다시 전공 고른다면<br>
+    <em>생명공학</em> 선택함"
+  </div>
+  <div class="divider"></div>
+  <div class="desc">
+    전기공학 전공자가 이 말을 ㅋㅋ<br>
+    — 2024 World Government Summit, Dubai
+  </div>
+  <span class="account">@bio_ai_note</span>
+</div>
+
+<!-- Slide 4 -->
+<p class="label">SLIDE 4 / 8</p>
+<div class="slide body-slide">
+  <span class="slide-num">04 / 08</span>
+  <div class="section-tag">Why</div>
+  <div class="main-text">
+    AI가 바이오를<br>
+    먹기 시작해서
+  </div>
+  <div class="divider"></div>
+  <div class="desc">
+    신약개발: 15년 → <em>6년</em>으로 단축 중<br>
+    AI가 "이 약 되겠다/안 되겠다"<br>
+    미리 알려주기 때문
+  </div>
+  <span class="account">@bio_ai_note</span>
+</div>
+
+<!-- Slide 5 -->
+<p class="label">SLIDE 5 / 8</p>
+<div class="slide body-slide">
+  <span class="slide-num">05 / 08</span>
+  <div class="section-tag">AlphaFold</div>
+  <div class="main-text">
+    50년 동안 못 풀던<br>
+    문제를<br>
+    AI가 <em>2년</em> 만에
+  </div>
+  <div class="divider"></div>
+  <div class="desc">
+    단백질 구조 2억 개 예측 완료<br>
+    개발자들 바로 노벨화학상 받음 (2024)
+  </div>
+  <span class="account">@bio_ai_note</span>
+</div>
+
+<!-- Slide 6 -->
+<p class="label">SLIDE 6 / 8</p>
+<div class="slide body-slide">
+  <span class="slide-num">06 / 08</span>
+  <div class="section-tag">Action</div>
+  <div class="main-text">
+    근데 젠슨 황은<br>
+    말만 한 게 아님
+  </div>
+  <div class="divider"></div>
+  <div class="desc">
+    BioNEMO 플랫폼 직접 만들고<br>
+    바이오AI 회사에 직접 투자까지<br>
+    → 돈이 가는 방향이 미래임
+  </div>
+  <span class="account">@bio_ai_note</span>
+</div>
+
+<!-- Slide 7 -->
+<p class="label">SLIDE 7 / 8</p>
+<div class="slide summary-slide">
+  <span class="slide-num">07 / 08</span>
+  <div class="title">SUMMARY</div>
+  <div class="item">
+    <span class="num">01</span>
+    <span class="text">AI가 신약개발 시간을 1/3로 단축 중</span>
+  </div>
+  <div class="item">
+    <span class="num">02</span>
+    <span class="text">AlphaFold가 50년 난제를 2년 만에 해결</span>
+  </div>
+  <div class="item">
+    <span class="num">03</span>
+    <span class="text">세상 제일 바쁜 CEO가 "바이오 배워" 라고 함<br>— 이건 팁이 아니라 시그널</span>
+  </div>
+  <span class="account">@bio_ai_note</span>
+</div>
+
+<!-- Slide 8 -->
+<p class="label">SLIDE 8 / 8</p>
+<div class="slide cta-slide">
+  <span class="slide-num">08 / 08</span>
+  <div class="cta-tag">Bio + AI Note</div>
+  <div class="cta-main">
+    Bio+AI,<br>
+    어디서 시작해야<br>
+    할지 모르겠다면
+  </div>
+  <div class="cta-sub">
+    여기 있음 👇<br>
+    매주 Bio+AI 인사이트 공유
+  </div>
+  <div class="cta-handle">@bio_ai_note</div>
+</div>
+
+</body>
+</html>
